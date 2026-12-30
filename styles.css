@@ -1,0 +1,69 @@
+:root {
+  --ink: #1f1d1a;
+  --muted: #6b665e;
+  --line: #ddd7ce;
+  --accent: #9a4a30;
+  --surface: #fffdf9;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--surface); line-height: 1.5; }
+img { display: block; max-width: 100%; height: auto; }
+main, .site-header, footer { max-width: 1080px; margin: 0 auto; padding-left: 1rem; padding-right: 1rem; }
+
+.site-header { display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 1; background: var(--surface); padding-top: .9rem; padding-bottom: .9rem; border-bottom: 1px solid var(--line); }
+.logo { font-family: Georgia, serif; font-size: 1.3rem; letter-spacing: .04em; }
+.cart-count { display: inline-block; min-width: 1.7rem; margin-left: .25rem; padding: 0 .45rem; border-radius: 1rem; background: var(--ink); color: #fff; text-align: center; }
+
+.product { display: grid; gap: 1.5rem; padding-top: 1.5rem; }
+.product-media img { width: 100%; border-radius: .5rem; }
+h1, h2 { font-family: Georgia, serif; font-weight: 500; line-height: 1.2; }
+h1 { font-size: 1.9rem; }
+.price { font-size: 1.3rem; margin: .4rem 0 .8rem; }
+.description { color: var(--muted); margin-bottom: 1.5rem; }
+fieldset { border: 0; margin-bottom: 1.25rem; min-width: 0; }
+legend { font-weight: 600; margin-bottom: .5rem; }
+
+/* Radio inputs stay focusable but are visually replaced by their labels */
+.option { position: relative; }
+.option input { position: absolute; opacity: 0; pointer-events: none; }
+.option input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+.swatches { display: flex; gap: .75rem; }
+.swatches span { display: block; width: 2.4rem; height: 2.4rem; border-radius: 50%; border: 3px solid var(--surface); box-shadow: 0 0 0 1px var(--line); cursor: pointer; }
+.swatches input:checked + span { box-shadow: 0 0 0 2px var(--ink); }
+.swatches .unavailable span { opacity: .35; }
+.swatch-terracotta { background: #b85c3e; }
+.swatch-sage { background: #8a9a7b; }
+.swatch-indigo { background: #35487a; }
+
+.sizes { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; }
+.sizes span { display: flex; flex-direction: column; align-items: center; padding: .5rem 0; border: 1px solid var(--line); border-radius: .4rem; cursor: pointer; }
+.sizes small { font-size: .7rem; color: var(--muted); }
+.sizes input:checked + span { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.sizes .unavailable span { background: #f1eee9; color: var(--muted); text-decoration: line-through; }
+
+.stock-status { min-height: 1.5rem; margin-bottom: .75rem; color: var(--muted); }
+.add-button { width: 100%; padding: .95rem; border: 0; border-radius: .4rem; background: var(--ink); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+.add-button:disabled { background: #bdb7ae; cursor: not-allowed; }
+.cart-message { min-height: 1.5rem; margin-top: .5rem; color: var(--accent); }
+
+.related { padding-top: 2.5rem; }
+.related-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+.arrows { display: flex; gap: .5rem; }
+.arrows button { width: 2.4rem; height: 2.4rem; border: 1px solid var(--line); border-radius: 50%; background: transparent; color: var(--ink); cursor: pointer; }
+.arrows button:disabled { opacity: .35; cursor: default; }
+.related-list { display: flex; gap: 1rem; list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: .75rem; }
+.card { flex: 0 0 65%; scroll-snap-align: start; }
+.card img { border-radius: .4rem; margin-bottom: .5rem; }
+.card h3 { font-size: 1rem; font-weight: 600; }
+.card p { color: var(--muted); }
+footer { padding-top: 2rem; padding-bottom: 2rem; color: var(--muted); font-size: .85rem; }
+
+@media (min-width: 600px) {
+  .card { flex-basis: calc((100% - 2rem) / 3); }
+}
+@media (min-width: 840px) {
+  .product { grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+  .card { flex-basis: calc((100% - 3rem) / 4); }
+  .arrows { display: none; }
+}
