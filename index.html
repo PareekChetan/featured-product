@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Linen Wrap Dress | Studio Thread</title>
+  <meta name="description" content="Featured product demo built with plain HTML, CSS and JavaScript.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <p class="logo">Studio Thread</p>
+    <p class="cart">Cart <span id="cart-count" class="cart-count">0</span></p>
+  </header>
+
+  <main>
+    <article class="product" aria-labelledby="product-title">
+      <figure class="product-media">
+        <img id="product-image" src="dress-terracotta.svg" alt="Linen wrap dress in Terracotta" width="600" height="750">
+      </figure>
+
+      <div class="product-info">
+        <h1 id="product-title">Linen Wrap Dress</h1>
+        <p class="price">&#8377;3,490</p>
+        <p class="description">A breathable linen midi with a tie waist. Easy from workday to weekend.</p>
+
+        <form id="product-form">
+          <fieldset>
+            <legend>Colour: <span id="color-name"></span></legend>
+            <div id="color-options" class="swatches"></div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Size</legend>
+            <div id="size-options" class="sizes"></div>
+          </fieldset>
+
+          <p id="stock-status" class="stock-status" aria-live="polite"></p>
+          <button id="add-button" type="submit" class="add-button">Select a size</button>
+        </form>
+        <p id="cart-message" class="cart-message" role="status"></p>
+      </div>
+    </article>
+
+    <section class="related" aria-labelledby="related-title">
+      <div class="related-head">
+        <h2 id="related-title">You may also like</h2>
+        <div class="arrows">
+          <button type="button" id="prev-button" aria-label="Scroll to previous products">&#8592;</button>
+          <button type="button" id="next-button" aria-label="Scroll to next products">&#8594;</button>
+        </div>
+      </div>
+      <ul id="related-list" class="related-list" tabindex="0">
+        <li class="card"><img src="shirt.svg" alt="Cotton shirt" width="600" height="750" loading="lazy"><h3>Cotton Shirt</h3><p>&#8377;1,990</p></li>
+        <li class="card"><img src="trousers.svg" alt="Tailored trousers" width="600" height="750" loading="lazy"><h3>Tailored Trousers</h3><p>&#8377;2,690</p></li>
+        <li class="card"><img src="tote.svg" alt="Leather tote bag" width="600" height="750" loading="lazy"><h3>Leather Tote</h3><p>&#8377;4,200</p></li>
+        <li class="card"><img src="scarf.svg" alt="Silk scarf" width="600" height="750" loading="lazy"><h3>Silk Scarf</h3><p>&#8377;1,290</p></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer><p>Demo project. The store and products are fictional.</p></footer>
+  <script src="script.js"></script>
+</body>
+</html>
